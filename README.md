@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # 🚀 Docker Setup – .NET API Inside a Container
 
@@ -31,3 +32,7 @@ https://github.com/TGI-Tech/docker-setup
 
 ## 🔗 Portfolio Showcase  
 https://tgi-tech.github.io/guytchoffo.github.io/
+=======
+# docker-setup
+Creating and Running a .NET API in Docker
+>>>>>>> f50b12f532d2e7f9a27691f073ad2ee117ce42fe
