@@ -41,6 +41,19 @@ Some local clusters need the image loaded first. With kind, run `kind load docke
 
 Remove it with `helm uninstall demo`.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Client] --> S[Service<br/>port 80]
+    subgraph Kubernetes
+      S --> P1[API copy 1<br/>port 8080]
+      S --> P2[API copy 2<br/>port 8080]
+    end
+    K[Health probes] -.->|/health| P1
+    K -.->|/health| P2
+```
+
 ## How it works
 
 - The **build** stage uses the .NET 8 SDK image to restore and publish the API.
@@ -53,6 +66,15 @@ Remove it with `helm uninstall demo`.
 ├── chart/            # Helm chart
 └── src/Api/          # Minimal API source
 ```
+
+## Troubleshooting
+
+| Problem | Cause and fix |
+|---|---|
+| `port is already allocated` | Another program uses port 8080. Run with `-p 8081:8080` and open port 8081. |
+| Pod shows `ErrImagePull` or `ImagePullBackOff` | The cluster cannot see your local image. Load it into the cluster (see above). |
+| Pod shows `CreateContainerConfigError` | The image must run as a non-root user. Rebuild it from this Dockerfile. |
+| Pod is running but not ready | Check the app with `kubectl logs` and the events with `kubectl describe pod`. |
 
 ## Author
 
