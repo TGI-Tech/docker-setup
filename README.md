@@ -1,5 +1,7 @@
 # Docker Setup: .NET API in a Container
 
+[![CI](https://github.com/TGI-Tech/docker-setup/actions/workflows/ci.yml/badge.svg)](https://github.com/TGI-Tech/docker-setup/actions/workflows/ci.yml)
+
 A small .NET 8 minimal API, packaged with a multi-stage Dockerfile. Run it with Docker Compose, or deploy it to Kubernetes with the included Helm chart.
 
 ## Run it
@@ -66,6 +68,10 @@ flowchart LR
 ├── chart/            # Helm chart
 └── src/Api/          # Minimal API source
 ```
+
+## Automatic checks
+
+On every change, [GitHub Actions](.github/workflows/ci.yml) builds the container, tests its endpoints and installs the Helm chart on a temporary Kubernetes cluster.
 
 ## Troubleshooting
 
