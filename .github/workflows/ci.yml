@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  container:
+    name: Build and test the container
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t docker-setup:local .
+      - run: docker run -d -p 8080:8080 docker-setup:local
+      - name: Test the endpoints
+        run: |
+          curl --fail --silent --retry 10 --retry-delay 2 --retry-all-errors http://localhost:8080/health
+          curl --fail --silent http://localhost:8080/hello | grep "Hello from Dockerized .NET API!"
+
+  kubernetes:
+    name: Deploy to a test Kubernetes cluster
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: helm lint chart
+      - run: docker build -t docker-setup:local .
+      - run: kind create cluster --wait 120s
+      - run: kind load docker-image docker-setup:local
+      - run: helm install demo chart --wait --timeout 3m
+      - name: Test the service
+        run: |
+          kubectl port-forward service/demo 8080:80 &
+          curl --fail --silent --retry 10 --retry-delay 2 --retry-all-errors http://localhost:8080/hello | grep "Hello from Dockerized .NET API!"
+      - name: Show details on failure
+        if: failure()
+        run: kubectl describe pods
