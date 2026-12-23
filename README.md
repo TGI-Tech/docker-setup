@@ -1,38 +1,42 @@
-<<<<<<< HEAD
+# Docker Setup: .NET API in a Container
 
-# 🚀 Docker Setup – .NET API Inside a Container
+A small .NET 8 minimal API, packaged with a multi-stage Dockerfile and runnable with Docker Compose.
 
-This project demonstrates a fully Dockerized .NET backend API.
+## Run it
 
-## ▶️ How to Run
+You need [Docker](https://docs.docker.com/get-docker/).
 
-### Build image
+```bash
+git clone https://github.com/TGI-Tech/docker-setup.git
+cd docker-setup
+docker compose up --build
 ```
+
+Or without Compose:
+
+```bash
 docker build -t docker-setup .
+docker run --rm -p 8080:8080 docker-setup
 ```
 
-### Run container
+## Endpoints
+
+| URL | Response |
+|---|---|
+| http://localhost:8080/ | `API is running inside Docker!` |
+| http://localhost:8080/hello | `{"message":"Hello from Dockerized .NET API!"}` |
+
+## How it works
+
+- The **build** stage uses the .NET 8 SDK image to restore and publish the API.
+- The **final** stage copies only the published output into the smaller ASP.NET runtime image.
+
 ```
-docker run -d -p 8080:8080 docker-setup
+├── Dockerfile
+├── docker-compose.yml
+└── src/Api/          # Minimal API source
 ```
 
-### Or use Compose
-```
-docker-compose up --build
-```
+## Author
 
-API runs at:  
-👉 http://localhost:8080  
-👉 http://localhost:8080/hello
-
----
-
-## 🔗 GitHub Repository  
-https://github.com/TGI-Tech/docker-setup
-
-## 🔗 Portfolio Showcase  
-https://tgi-tech.github.io/guytchoffo.github.io/
-=======
-# docker-setup
-Creating and Running a .NET API in Docker
->>>>>>> f50b12f532d2e7f9a27691f073ad2ee117ce42fe
+Guy Roger Tchoffo · [Portfolio](https://tgi-tech.github.io/guytchoffo.github.io/)
